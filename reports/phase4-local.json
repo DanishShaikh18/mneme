@@ -1,0 +1,194 @@
+{
+  "model": "local",
+  "agent_count": 1,
+  "model_id": "qwen3-vl:2b-instruct",
+  "temperature": 0,
+  "python": "3.11.18",
+  "os": "Windows-10-10.0.26300-SP0",
+  "adk": "2.17.1",
+  "git_revision": "f8e76e31426ac50843af6eda213871941b1c29d3",
+  "code_sha256": "2d92f9adfac5af94fa94d6ad99fc7707ddda917435efddbacbe3bde83847ae24",
+  "dataset_sha256": "7cbf0d8a9e6830adf0852684db4aeb971f89f24fcd267e2554bdb1e9f25e4369",
+  "hardware": "Ryzen 5 7535HS / RTX 3050 6GB",
+  "quantization": "Q4_K_M",
+  "split": "test",
+  "case": null,
+  "retrieval": {
+    "filtered_candidates": 8,
+    "queries": 5,
+    "answerable_queries": 4,
+    "recall_at_5": 0.75,
+    "unanswerable_queries": 1,
+    "false_evidence": 0
+  },
+  "runs": [
+    {
+      "run": 1,
+      "persistent": {
+        "counts": {
+          "turns": 32,
+          "decisions_correct": 22,
+          "true_facts": 32,
+          "predicted_facts": 34,
+          "gold_facts": 48,
+          "correct_changes": 12,
+          "predicted_changes": 12,
+          "gold_changes": 26,
+          "deletion_checks": 0,
+          "incorrect_overwrites": 0,
+          "queries": 4,
+          "correct_answers": 4,
+          "unanswerable": 0,
+          "correct_abstentions": 0,
+          "wrong_person_answers": 0,
+          "deletion_failures": 0,
+          "clarifications": 10,
+          "unnecessary_clarifications": 6,
+          "model_calls": 40
+        },
+        "write_precision": 1.0,
+        "write_recall": 0.4615,
+        "state_precision": 0.9412,
+        "state_recall": 0.6667,
+        "answer_accuracy": 1.0,
+        "decision_accuracy": 0.6875,
+        "median_turn_ms": 339.64,
+        "failures": [
+          {
+            "case": "M21",
+            "turn": 1,
+            "issues": [
+              "decision clarify, expected create",
+              "active facts differ"
+            ]
+          },
+          {
+            "case": "M21",
+            "turn": 2,
+            "issues": [
+              "active facts differ"
+            ]
+          },
+          {
+            "case": "M21",
+            "turn": 3,
+            "issues": [
+              "decision clarify, expected replace",
+              "active facts differ"
+            ]
+          },
+          {
+            "case": "M22",
+            "turn": 1,
+            "issues": [
+              "decision clarify, expected create",
+              "active facts differ"
+            ]
+          },
+          {
+            "case": "M22",
+            "turn": 2,
+            "issues": [
+              "active facts differ"
+            ]
+          },
+          {
+            "case": "M22",
+            "turn": 3,
+            "issues": [
+              "decision clarify, expected replace",
+              "active facts differ"
+            ]
+          },
+          {
+            "case": "M23",
+            "turn": 2,
+            "issues": [
+              "decision ignore, expected add",
+              "active facts differ"
+            ]
+          },
+          {
+            "case": "M23",
+            "turn": 3,
+            "issues": [
+              "active facts differ"
+            ]
+          },
+          {
+            "case": "M24",
+            "turn": 2,
+            "issues": [
+              "decision ignore, expected add",
+              "active facts differ"
+            ]
+          },
+          {
+            "case": "M24",
+            "turn": 3,
+            "issues": [
+              "active facts differ"
+            ]
+          },
+          {
+            "case": "M25",
+            "turn": 2,
+            "issues": [
+              "confirmation scope differs"
+            ]
+          },
+          {
+            "case": "M26",
+            "turn": 2,
+            "issues": [
+              "confirmation scope differs"
+            ]
+          },
+          {
+            "case": "M27",
+            "turn": 2,
+            "issues": [
+              "decision ignore, expected add",
+              "active facts differ"
+            ]
+          },
+          {
+            "case": "M27",
+            "turn": 3,
+            "issues": [
+              "decision clarify, expected replace",
+              "active facts differ"
+            ]
+          },
+          {
+            "case": "M28",
+            "turn": 2,
+            "issues": [
+              "decision ignore, expected add",
+              "active facts differ"
+            ]
+          },
+          {
+            "case": "M28",
+            "turn": 3,
+            "issues": [
+              "decision clarify, expected replace",
+              "active facts differ"
+            ]
+          }
+        ]
+      },
+      "recent": {
+        "window": 3,
+        "queries": 4,
+        "correct_answers": 4,
+        "answer_accuracy": 1.0,
+        "unanswerable": 0,
+        "correct_abstentions": 0,
+        "model_calls": 4,
+        "median_query_ms": 124.08,
+        "failures": []
+      }
+    }
+  ]
+}

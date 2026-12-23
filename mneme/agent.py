@@ -38,7 +38,7 @@ class Query(BaseModel):
 class Route(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    action: Literal["memory", "query", "none"]
+    action: Literal["memory", "query", "none", "clarify"]
     proposal: Proposal | None = None
     query: Query | None = None
 
@@ -63,6 +63,7 @@ INSTRUCTION = (
     'For a question return {"action":"query","query":{"subject":"self",'
     '"field":"work_location","mode":"current"}}. '
     "Use mode change for what changed, or as_of with at as an ISO timestamp. "
+    'For ambiguous changes return {"action":"clarify"}. '
     'For hypotheticals, quoted claims or unrelated text return {"action":"none"}. '
     "Use followup for short same-session references. A statement such as "
     "'I prefer Mumbai for work.' is a memory action with operation create. "
@@ -89,6 +90,10 @@ def scripted_route(payload: dict) -> Route:
     sentence = text.strip().rstrip(".")
     subjects = {"I": "self", **payload["known_subjects"]}
     followup = payload.get("followup")
+    if sentence.casefold().startswith(("actually, change that", "change that")):
+        return Route(action="clarify")
+    if sentence.casefold().startswith(("would ", "could ", "might ")):
+        return Route(action="none")
 
     def proposal(operation, subject, field, value, target=None):
         return Route(
@@ -342,6 +347,10 @@ class MnemeAgent:
             return Decision(
                 "clarify", reason="Please restate the request."
             ), "Please restate the request."
+        if route.action == "clarify":
+            return Decision(
+                "clarify", reason="Which value should change?"
+            ), "Which value should change?"
         if outcome.reset_owner_sessions:
             await self.reset_owner(owner)
             return outcome.decision, "Forgot the confirmed value."

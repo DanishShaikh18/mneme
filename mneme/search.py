@@ -1,5 +1,6 @@
 """Scoped retrieval for the supported memory questions."""
 
+import re
 from dataclasses import dataclass
 from datetime import datetime
 
@@ -69,3 +70,16 @@ def format_change(change: Change | None) -> str:
     if change.closed:
         return f"Retired {format_values(change.closed)}."
     return f"Added {format_values(change.opened)}."
+
+
+def rank_lexical(facts: list[Fact], question: str, limit: int = 5) -> list[Fact]:
+    """Rank already-scoped candidates by overlap with their display values."""
+    tokens = set(re.findall(r"\w+", question.casefold()))
+    scored = []
+    for fact in facts:
+        words = set(re.findall(r"\w+", fact.value.casefold()))
+        score = len(tokens & words)
+        if score:
+            scored.append((score, fact))
+    scored.sort(key=lambda item: (-item[0], item[1].id))
+    return [fact for _, fact in scored[:limit]]

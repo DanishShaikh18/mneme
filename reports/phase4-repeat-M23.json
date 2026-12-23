@@ -1,0 +1,176 @@
+{
+  "model": "local",
+  "agent_count": 1,
+  "model_id": "qwen3-vl:2b-instruct",
+  "temperature": 0,
+  "python": "3.11.18",
+  "os": "Windows-10-10.0.26300-SP0",
+  "adk": "2.17.1",
+  "git_revision": "f8e76e31426ac50843af6eda213871941b1c29d3",
+  "code_sha256": "2d92f9adfac5af94fa94d6ad99fc7707ddda917435efddbacbe3bde83847ae24",
+  "dataset_sha256": "7cbf0d8a9e6830adf0852684db4aeb971f89f24fcd267e2554bdb1e9f25e4369",
+  "hardware": "Ryzen 5 7535HS / RTX 3050 6GB",
+  "quantization": "Q4_K_M",
+  "split": "test",
+  "case": "M23",
+  "retrieval": {
+    "filtered_candidates": 8,
+    "queries": 5,
+    "answerable_queries": 4,
+    "recall_at_5": 0.75,
+    "unanswerable_queries": 1,
+    "false_evidence": 0
+  },
+  "runs": [
+    {
+      "run": 1,
+      "persistent": {
+        "counts": {
+          "turns": 3,
+          "decisions_correct": 2,
+          "true_facts": 3,
+          "predicted_facts": 3,
+          "gold_facts": 5,
+          "correct_changes": 1,
+          "predicted_changes": 1,
+          "gold_changes": 2,
+          "deletion_checks": 0,
+          "incorrect_overwrites": 0,
+          "queries": 0,
+          "correct_answers": 0,
+          "unanswerable": 0,
+          "correct_abstentions": 0,
+          "wrong_person_answers": 0,
+          "deletion_failures": 0,
+          "clarifications": 1,
+          "unnecessary_clarifications": 0,
+          "model_calls": 4
+        },
+        "write_precision": 1.0,
+        "write_recall": 0.5,
+        "state_precision": 1.0,
+        "state_recall": 0.6,
+        "answer_accuracy": null,
+        "decision_accuracy": 0.6667,
+        "median_turn_ms": 633.31,
+        "failures": [
+          {
+            "case": "M23",
+            "turn": 2,
+            "issues": [
+              "decision ignore, expected add",
+              "active facts differ"
+            ]
+          },
+          {
+            "case": "M23",
+            "turn": 3,
+            "issues": [
+              "active facts differ"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "run": 2,
+      "persistent": {
+        "counts": {
+          "turns": 3,
+          "decisions_correct": 2,
+          "true_facts": 3,
+          "predicted_facts": 3,
+          "gold_facts": 5,
+          "correct_changes": 1,
+          "predicted_changes": 1,
+          "gold_changes": 2,
+          "deletion_checks": 0,
+          "incorrect_overwrites": 0,
+          "queries": 0,
+          "correct_answers": 0,
+          "unanswerable": 0,
+          "correct_abstentions": 0,
+          "wrong_person_answers": 0,
+          "deletion_failures": 0,
+          "clarifications": 1,
+          "unnecessary_clarifications": 0,
+          "model_calls": 4
+        },
+        "write_precision": 1.0,
+        "write_recall": 0.5,
+        "state_precision": 1.0,
+        "state_recall": 0.6,
+        "answer_accuracy": null,
+        "decision_accuracy": 0.6667,
+        "median_turn_ms": 334.91,
+        "failures": [
+          {
+            "case": "M23",
+            "turn": 2,
+            "issues": [
+              "decision ignore, expected add",
+              "active facts differ"
+            ]
+          },
+          {
+            "case": "M23",
+            "turn": 3,
+            "issues": [
+              "active facts differ"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "run": 3,
+      "persistent": {
+        "counts": {
+          "turns": 3,
+          "decisions_correct": 2,
+          "true_facts": 3,
+          "predicted_facts": 3,
+          "gold_facts": 5,
+          "correct_changes": 1,
+          "predicted_changes": 1,
+          "gold_changes": 2,
+          "deletion_checks": 0,
+          "incorrect_overwrites": 0,
+          "queries": 0,
+          "correct_answers": 0,
+          "unanswerable": 0,
+          "correct_abstentions": 0,
+          "wrong_person_answers": 0,
+          "deletion_failures": 0,
+          "clarifications": 1,
+          "unnecessary_clarifications": 0,
+          "model_calls": 4
+        },
+        "write_precision": 1.0,
+        "write_recall": 0.5,
+        "state_precision": 1.0,
+        "state_recall": 0.6,
+        "answer_accuracy": null,
+        "decision_accuracy": 0.6667,
+        "median_turn_ms": 331.23,
+        "failures": [
+          {
+            "case": "M23",
+            "turn": 2,
+            "issues": [
+              "decision ignore, expected add",
+              "active facts differ"
+            ]
+          },
+          {
+            "case": "M23",
+            "turn": 3,
+            "issues": [
+              "active facts differ"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

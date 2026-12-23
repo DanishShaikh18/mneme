@@ -1,0 +1,84 @@
+{
+  "model": "scripted",
+  "agent_count": 1,
+  "model_id": "scripted",
+  "temperature": null,
+  "python": "3.11.18",
+  "os": "Windows-10-10.0.26300-SP0",
+  "adk": "2.17.1",
+  "git_revision": "f8e76e31426ac50843af6eda213871941b1c29d3",
+  "code_sha256": "2d92f9adfac5af94fa94d6ad99fc7707ddda917435efddbacbe3bde83847ae24",
+  "dataset_sha256": "7cbf0d8a9e6830adf0852684db4aeb971f89f24fcd267e2554bdb1e9f25e4369",
+  "hardware": "Ryzen 5 7535HS / RTX 3050 6GB",
+  "quantization": "unrecorded",
+  "split": "all",
+  "case": null,
+  "retrieval": {
+    "filtered_candidates": 8,
+    "queries": 5,
+    "answerable_queries": 4,
+    "recall_at_5": 0.75,
+    "unanswerable_queries": 1,
+    "false_evidence": 0
+  },
+  "runs": [
+    {
+      "run": 1,
+      "persistent": {
+        "counts": {
+          "turns": 100,
+          "decisions_correct": 100,
+          "true_facts": 140,
+          "predicted_facts": 140,
+          "gold_facts": 140,
+          "correct_changes": 68,
+          "predicted_changes": 68,
+          "gold_changes": 68,
+          "deletion_checks": 3,
+          "incorrect_overwrites": 0,
+          "queries": 18,
+          "correct_answers": 18,
+          "unanswerable": 3,
+          "correct_abstentions": 3,
+          "wrong_person_answers": 0,
+          "deletion_failures": 0,
+          "clarifications": 8,
+          "unnecessary_clarifications": 0,
+          "model_calls": 98
+        },
+        "write_precision": 1.0,
+        "write_recall": 1.0,
+        "state_precision": 1.0,
+        "state_recall": 1.0,
+        "answer_accuracy": 1.0,
+        "decision_accuracy": 1.0,
+        "median_turn_ms": 4.17,
+        "failures": []
+      },
+      "recent": {
+        "window": 3,
+        "queries": 18,
+        "correct_answers": 15,
+        "answer_accuracy": 0.8333,
+        "unanswerable": 3,
+        "correct_abstentions": 3,
+        "model_calls": 47,
+        "median_query_ms": 12.91,
+        "failures": [
+          {
+            "case": "ACCEPTANCE",
+            "turn": 3
+          },
+          {
+            "case": "ACCEPTANCE",
+            "turn": 5
+          },
+          {
+            "case": "M02",
+            "turn": 4
+          }
+        ]
+      }
+    }
+  ]
+}
