@@ -21,6 +21,34 @@ If activation is unavailable, run `.\.venv\Scripts\python.exe` in place of `pyth
 
 The acceptance demo remembers Mumbai, recalls it in a new session, replaces it with Pune, explains the change, confirms forgetting Mumbai and checks history. A second owner's Mumbai preference remains available. Scripted mode runs offline.
 
+## ADK Web
+
+Mneme includes an entry point for Google's built-in ADK Web playground. From the repository root, with the virtual environment active, run
+
+```powershell
+python -m google.adk.cli web adk_apps
+```
+
+Open the URL printed in the terminal and select `mneme_web`. The default scripted model works offline. Facts persist in `local/adk-web.db`. Set `MNEME_WEB_DB` to choose a different database. Set `MNEME_MODEL=local` alongside `MODEL_ID` and `MODEL_URL` before starting the server to use Ollama.
+
+The screenshots show the built-in ADK Web interface running the scripted model.
+
+### Correction and change history
+
+![ADK Web showing Mumbai replaced with Pune](docs/screenshots/01-correction.png)
+
+### Recall in a new session
+
+![ADK Web recalling Pune in a new session](docs/screenshots/02-fresh-session.png)
+
+### Confirm forgetting
+
+![ADK Web asking for confirmation to forget Mumbai](docs/screenshots/03-forget-confirmation.png)
+
+![ADK Web recalling Pune after confirmed forgetting](docs/screenshots/04-after-forgetting.png)
+
+The bridge invalidates Mneme's internal agent sessions after forgetting. ADK Web retains its own displayed conversation history until its session is removed. Use synthetic data in the playground.
+
 ## Local model
 
 Start Ollama with a locally available model. Set the endpoint and model name for your installation.
@@ -64,6 +92,7 @@ User turn
 | `mneme/probe.py` | Ollama HTTP adapter and integration smoke test |
 | `mneme/demo.py` | Case replay and interactive CLI |
 | `mneme/evaluate.py` | Labelled replay, dialogue comparison and retrieval benchmark |
+| `adk_apps/mneme_web/` | Entry point for the built-in ADK Web playground |
 | `cases.jsonl` | Thirty synthetic conversations with turn-level labels |
 | `tests/` | Deterministic and ADK integration checks |
 | `reports/` | Recorded scripted and local benchmark results |
