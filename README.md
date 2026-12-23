@@ -53,3 +53,42 @@ The initial LiteLLM adapter could not load its native DLL under Windows Applicat
 5. Reproducible portfolio release
 
 See the implementation plan for exit checks. After each phase run the checks, review the diff, commit the phase and push the branch to the configured remote. Keep local databases and environment files out of Git.
+
+## Phase 2 · Deterministic memory core
+
+`mneme.memory` defines proposals and validates the supported assertion patterns. `mneme.store` owns SQLite persistence, observation-time intervals and event deduplication. `mneme.service` processes sequential turns and manages session-local confirmation and follow-up context.
+
+The host supplies owner, session, stable event ID and a timezone-aware observation time. A replacement and its event marker commit together. Queries at a timestamp include all events at that time. Supply the event sequence as well to inspect a particular boundary. Observation time must move forward or stay equal for each owner.
+
+```python
+from datetime import datetime, timezone
+from mneme.memory import Proposal
+from mneme.service import MemoryService
+from mneme.store import Store
+
+store = Store("local/memory.db")  # Create local/ first.
+service = MemoryService(store, {"u1": {"Rahul": "rahul"}})
+text = "I prefer Mumbai for work."
+proposal = Proposal(
+    operation="create",
+    subject="self",
+    field="work_location",
+    value="Mumbai",
+    evidence=text,
+)
+result = service.process(
+    owner="u1",
+    session="a",
+    event="event-1",
+    text=text,
+    proposal=proposal,
+    now=datetime.now(timezone.utc),
+)
+print(result.decision.operation)
+print(store.facts("u1", "self", "work_location"))
+store.close()
+```
+
+Forgetting requires a scoped request followed by confirmation on the next turn in the same session. The returned `reset_owner_sessions` flag tells the host to invalidate that owner's live dialogue sessions before responding. Phase 3 will connect this flag to ADK session handling. Pending confirmations and follow-up context live in the service instance and expire on restart.
+
+The supported language is a small set of direct assertions and explicit changes. Unrecognized or ambiguous proposals request clarification. Run `python -m pytest -q` for persistence, interval, attribution, rollback, replay and confirmation checks.
