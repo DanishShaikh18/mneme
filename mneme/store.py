@@ -52,6 +52,14 @@ class Store:
     def close(self) -> None:
         self.db.close()
 
+    def event_seen(self, owner: str, event: str) -> bool:
+        return (
+            self.db.execute(
+                "SELECT 1 FROM events WHERE owner = ? AND event_id = ?", (owner, event)
+            ).fetchone()
+            is not None
+        )
+
     @contextmanager
     def transaction(self):
         self.db.execute("BEGIN IMMEDIATE")

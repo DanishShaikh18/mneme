@@ -18,6 +18,7 @@ class OllamaModel(BaseLlm):
     """Text-only Ollama adapter for the Phase 1 ADK probe."""
 
     api_base: str
+    json_mode: bool = False
 
     async def generate_content_async(self, llm_request, stream=False):
         instruction = llm_request.config.system_instruction or ""
@@ -29,14 +30,16 @@ class OllamaModel(BaseLlm):
                     "content": "".join(part.text or "" for part in content.parts or []),
                 }
             )
-        payload = json.dumps(
-            {
-                "model": self.model,
-                "messages": messages,
-                "stream": False,
-                "options": {"temperature": 0},
-            }
-        ).encode()
+        body = {
+            "model": self.model,
+            "messages": messages,
+            "stream": False,
+            "options": {"temperature": 0},
+        }
+        if self.json_mode:
+            body["format"] = "json"
+            body["options"]["num_predict"] = 350
+        payload = json.dumps(body).encode()
 
         def request():
             req = Request(

@@ -42,7 +42,7 @@ The split reserves ten conversations by family for final testing. Send only user
 
 Windows, Python 3.11.18, google-adk 2.17.1, Ollama 0.40.18, qwen3-vl:2b-instruct, Q4_K_M, temperature 0. The probe returned a valid Mumbai proposal and a fresh-session answer of Mumbai. The malformed proposal was rejected with storage unchanged. This is one smoke run.
 
-The initial LiteLLM adapter could not load its native DLL under Windows Application Control. The text-only HTTP adapter uses the standard library and the ADK model interface. The full memory lifecycle remains to be implemented.
+The initial LiteLLM adapter could not load its native DLL under Windows Application Control. The text-only HTTP adapter uses the standard library and the ADK model interface.
 
 ## Build sequence
 
@@ -92,3 +92,22 @@ store.close()
 Forgetting requires a scoped request followed by confirmation on the next turn in the same session. The returned `reset_owner_sessions` flag tells the host to invalidate that owner's live dialogue sessions before responding. Phase 3 will connect this flag to ADK session handling. Pending confirmations and follow-up context live in the service instance and expire on restart.
 
 The supported language is a small set of direct assertions and explicit changes. Unrecognized or ambiguous proposals request clarification. Run `python -m pytest -q` for persistence, interval, attribution, rollback, replay and confirmation checks.
+
+## Phase 3 · Single-agent demo
+
+Run the acceptance transcript or a smaller add/retire case through the ADK runner.
+
+```powershell
+python -m mneme.demo --case ACCEPTANCE --model scripted
+python -m mneme.demo --case M04 --model scripted
+python -m mneme.demo --interactive --model scripted
+python -m mneme.demo --case ACCEPTANCE --model local
+```
+
+Set `MODEL_ID` and `MODEL_URL` as in the setup section for local mode. Scripted cases use an in-memory database by default. Interactive mode persists facts in `local/mneme.db`. Use `--db` to choose a different path.
+
+The agent routes turns to typed proposals or scoped queries. The host validates writes and uses read-only lookup for current, observation-time and latest-change questions. List answers include every matching fact. Confirmation deletes the matching rows and invalidates all live ADK sessions for that owner. A later turn starts a fresh session.
+
+The local adapter requests JSON and permits one schema repair. The host supplies the exact user text as evidence when omitted and checks the assertion grammar before writing. Explicit work-location replacements and timestamp questions receive host validation of their targets and times.
+
+The Phase 3 acceptance transcript passed in scripted mode and in one Qwen3-VL 2B Instruct Q4_K_M run at temperature 0. Earlier local runs exposed schema copying and missed replacement targets. The compact prompt and explicit target handling resolved those failures on the final run. Broader model quality remains for Phase 4 evaluation.
