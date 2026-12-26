@@ -1,6 +1,6 @@
 # Mneme
 
-A portfolio-scale Google ADK assistant that remembers career preferences across conversations. Mneme records explicit changes, answers historical questions and supports confirmed forgetting. Python owns memory decisions and SQLite persistence.
+Mneme is a Google ADK assistant that remembers career preferences across conversations. It records explicit changes, answers questions about current and past preferences, and forgets selected memories after confirmation. Deterministic Python rules validate changes, while SQLite keeps facts across sessions.
 
 ## Quick start
 
@@ -19,7 +19,7 @@ python -m mneme.demo --case ACCEPTANCE --model scripted
 
 If activation is unavailable, run `.\.venv\Scripts\python.exe` in place of `python`. On macOS or Linux, create the environment with `python3.11 -m venv .venv` and activate it with `source .venv/bin/activate`.
 
-The acceptance demo remembers Mumbai, recalls it in a new session, replaces it with Pune, explains the change, confirms forgetting Mumbai and checks history. A second owner's Mumbai preference remains available. Scripted mode runs offline.
+The acceptance run remembers Mumbai, recalls it in a new session, replaces it with Pune, explains the change, confirms forgetting Mumbai and checks history. A second owner's Mumbai preference remains available. Scripted mode runs offline.
 
 ## ADK Web
 
@@ -99,7 +99,7 @@ User turn
 
 A session contains short-lived ADK dialogue. Durable facts live in SQLite and are retrieved using the host-supplied owner, subject, field and observation time. A replacement closes the previous interval and opens the new value in one transaction. Event IDs make retries idempotent. Equal timestamps can be distinguished by event sequence.
 
-Forgetting requires confirmation of the exact subject, field and value on the next turn in that session. The host purges matching active and historical rows and invalidates that owner's live ADK sessions. Event IDs remain for replay deduplication. The demo covers application-managed memory and live sessions. External model logs, backups and forensic remnants are outside its deletion scope.
+Forgetting requires confirmation of the exact subject, field and value on the next turn in that session. Mneme removes matching active and historical rows and invalidates that owner's live ADK sessions. Event IDs remain for replay deduplication. This deletion behavior covers Mneme's stored facts and live sessions. External model logs and backups are outside its deletion scope.
 
 ## Evaluation
 
@@ -125,8 +125,8 @@ An isolated eight-fact lexical benchmark achieved Recall@5 of 0.75 across four a
 
 ## Scope
 
-Mneme supports current city, preferred role and preferred work location. Direct assertions and explicit corrections use a small validated grammar. Temporary travel, hypothetical moves and quoted claims do not create durable facts. Ambiguous changes require clarification. Historical questions use observation time. The demo processes turns sequentially and uses synthetic data.
+Mneme supports current city, preferred role and preferred work location. It handles direct assertions and explicit corrections using validated patterns. Temporary travel, hypothetical moves and quoted claims do not create durable facts. Ambiguous changes require clarification. Historical questions use observation time. Turns are processed sequentially using synthetic data for the included cases.
 
 ## Release verification
 
-A fresh Windows Python 3.11.18 environment installed from `requirements.txt` and passed the dependency check, Ruff and all 17 tests. The scripted acceptance and M04 demos passed. The full scripted evaluation reproduced 100/100 decisions and 18/18 answers. A separate interactive process recalled a fact from the same SQLite file. The local-model probe and acceptance demo also passed on the tested Ollama setup.
+A fresh Windows Python 3.11.18 environment installed from `requirements.txt` and passed dependency checks, Ruff and all 18 tests. The scripted acceptance and M04 runs passed. The full scripted evaluation reproduced 100/100 decisions and 18/18 answers. A separate interactive process recalled a fact from the same SQLite file. The local-model probe and acceptance run also passed on the tested Ollama setup.
